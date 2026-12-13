@@ -1,10 +1,11 @@
 # AHT Agrology – Adjacent Polygons Merge
 **Merging of adjacent polygons with the same symbol and combination of their soil-unit codes (ArcGIS Pro / Python)**
+
 **Unión de polígonos adyacentes con el mismo símbolo y combinación de sus códigos de unidad de suelo (ArcGIS Pro / Python)**
 
 ---
 
-## 🇬🇧 English
+## English
 
 ### Overview
 A land-survey layer often contains neighbouring polygons that share the same symbol but were drawn or stored separately. For the final product they should become a single polygon, while keeping the information of the soil-unit codes (UCS) that each original polygon carried.
@@ -57,7 +58,7 @@ The geodatabases and feature classes are **not included**: they are restricted-u
 
 ---
 
-## 🇪🇸 Español
+## Español
 
 ### Descripción general
 Una capa de levantamiento de tierras suele tener polígonos vecinos con el mismo símbolo que fueron dibujados o almacenados por separado. Para el producto final deben convertirse en un solo polígono, conservando la información de las unidades cartográficas de suelo (UCS) que traía cada polígono original.
