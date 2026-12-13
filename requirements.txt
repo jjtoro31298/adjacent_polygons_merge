@@ -1,0 +1,5 @@
+# arcpy comes with ArcGIS Pro (not available on PyPI) / arcpy viene con ArcGIS Pro (no se instala con pip).
+# pandas and numpy are included in the default ArcGIS Pro Python environment.
+# pandas y numpy vienen incluidos en el entorno de Python de ArcGIS Pro.
+pandas
+numpy
