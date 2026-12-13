@@ -45,8 +45,6 @@ import os
 import pandas as pd
 import numpy as np
 import re
-
-
 import unicodedata
 import time
 
@@ -56,30 +54,22 @@ def creartabladestino(feature_insumo, GDB_input, name_salida):  # Crea tabla don
 
 
 #Rutas
-ruta_adyacentes = r'D:\Backup\D\Desktop\TORO UNAL\IGAC\VALOR_POTENCIAL\4_ADYACENTES\\'
+ruta_adyacentes = r'' #establecer ruta donde se guardan los archivos
 ruta_datos = f'{ruta_adyacentes}1_TOOLBOX\DATOS\\'
 
 
 #==========GDB==========
-####Este será un parámetro############
-# gdb_path = ruta_datos + 'GDB_VP.gdb'
 feature_dataset_path = arcpy.GetParameterAsText(0)
 
 #==========Capa adyacentes==========
-####Este será un parámetro############
-# name_fc_ady = f'{name_dpto_mpio}_ADY'
-# fc_adyacentes = gdb_path + f'SUELOS\\{name_fc_ady}'
 fc_adyacentes = arcpy.GetParameterAsText(1)
 
 #==========Capa a procesar==========
-####Este será un parámetro############
-# name_fc_fill = f'{name_dpto_mpio}_FILL'
-# fc_suelo = gdb_path + f'SUELOS\\{name_fc_fill}'
 fc_suelo = arcpy.GetParameterAsText(2)
 
 start_time = time.time()
 
-#primero verifico que los campos no existan, y si existen los elimino
+#primero verificó que los campos no existan, y si existen los elimino
 fields_fc_adyacentes_primarios = [field.name for field in arcpy.ListFields(fc_adyacentes)]
 if 'PROCESADO' in fields_fc_adyacentes_primarios:
 	arcpy.DeleteField_management(fc_adyacentes, 'PROCESADO')
@@ -91,14 +81,9 @@ if 'ID_ADYACENTES' in fields_fc_suelo_primarios:
 
 
 #==========Nombre del field a partir del cual se desea hacer el merge==========
-#OJO este debe ser el mismo con que se sacó los datos de polígonos adyacentes
-####Este será un parámetro############
-# name_simbolo_aht = 'SIMBOLO'
 name_simbolo_aht = arcpy.GetParameterAsText(3)
 
 #==========Nombre del field de las UCS==========
-####Este será un parámetro############
-# name_ucs = 'UCSuelo'
 name_ucs = arcpy.GetParameterAsText(4)
 
 if 'UCS_Final' in fields_fc_suelo_primarios and name_ucs == 'UCS_Final':
@@ -134,7 +119,6 @@ pos_simbol_aht = fields_adyacentes_interes.index(name_simbolo_aht)
 pos_procesado = fields_adyacentes_interes.index('PROCESADO')
 pos_ucs = fields_adyacentes_interes.index(name_ucs)
 
-
 # Crear una capa temporal para trabajar con las selecciones
 arcpy.management.MakeFeatureLayer(fc_suelo, "fc_suelo_lyr")
 arcpy.management.MakeFeatureLayer(fc_adyacentes, "fc_adyacentes_lyr")
@@ -142,7 +126,6 @@ arcpy.management.MakeFeatureLayer(fc_adyacentes, "fc_adyacentes_lyr")
 # Recorrer cada polígono en fc_adyacentes
 with arcpy.da.SearchCursor(fc_adyacentes, fields_adyacentes_interes) as cursor:
 	for row in cursor:
-	# for row in list(cursor)[:]:
 		adj_oid = row[0]
 		adj_simbolo_ah = row[pos_simbol_aht]
 		procesado = row[pos_procesado]
@@ -188,9 +171,6 @@ with arcpy.da.SearchCursor(fc_adyacentes, fields_adyacentes_interes) as cursor:
 					if row_adyacentes[0] in [r[0] for r in arcpy.da.SearchCursor("fc_adyacentes_lyr", ["OBJECTID"])]:
 						row_adyacentes[1] = 'SI'
 						update_cursor_ady.updateRow(row_adyacentes)
-			# 			data_ady.append(dict(zip(fields_interes_procesar, row_adyacentes)))
-			# df_data_ady = pd.DataFrame(data_ady)
-			# df_filtrado_ady = df_data_ady[df_data_ady['PROCESADO'].notna()]
 
 			arcpy.management.SelectLayerByLocation("fc_colindantes_final", "WITHIN", "fc_adyacentes_lyr", selection_type="NEW_SELECTION")
 
@@ -206,7 +186,6 @@ with arcpy.da.SearchCursor(fc_adyacentes, fields_adyacentes_interes) as cursor:
 			
 			ucs_final_value = "/".join(sorted(ucs_values))
 			id_final_ady = "/".join(sorted(id_adyacentes))
-			
 			
 			revisa = []
 			with arcpy.da.UpdateCursor(fc_suelo, fields_interes_procesar) as update_cursor:
@@ -232,14 +211,12 @@ arcpy.AddField_management(fc_suelo, 'ID_Final', 'TEXT', field_length=2000)
 
 fields_interes_procesar = ['OBJECTID', name_ucs, name_simbolo_aht,name_campo_ucs_final, 'ID_ADYACENTES', 'ID_Final']
 
-
 pos_ucs_procesar = fields_interes_procesar.index(name_ucs)
 pos_ucs_final = fields_interes_procesar.index(name_campo_ucs_final)
 pos_simbol_aht_procesar = fields_interes_procesar.index(name_simbolo_aht)
 pos_id = fields_interes_procesar.index('OBJECTID')
 pos_id_ady = fields_interes_procesar.index('ID_ADYACENTES')
 pos_id_final = fields_interes_procesar.index('ID_Final')
-
 
 selected_data_final = []
 with arcpy.da.UpdateCursor(fc_suelo, fields_interes_procesar) as fc_cursor:
@@ -250,8 +227,6 @@ with arcpy.da.UpdateCursor(fc_suelo, fields_interes_procesar) as fc_cursor:
 		simbolo_aht = row_list[pos_simbol_aht_procesar]
 		objectid = row_list[pos_id]
 		id_ady = row_list[pos_id_ady]
-
-		# print(objectid)
 		
 		if pd.notna(val_ucs_final): 
 			row_list[pos_id_final] = f'{simbolo_aht}_{val_ucs_final}_{id_ady}'
@@ -275,7 +250,6 @@ fields_capa = arcpy.ListFields(fc_suelo)
 statistics_fields = [(field.name, 'FIRST') for field in fields_capa if field.name not in dissolveFields and field.name not in fields_quitar and field.type not in type_quitar]
 
 arcpy.Dissolve_management(fc_suelo, output_dissolved_fc, dissolveFields, statistics_fields,multi_part = "MULTI_PART")
-
 
 for field in statistics_fields:
     original_field = field[0]
