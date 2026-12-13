@@ -54,7 +54,8 @@ def creartabladestino(feature_insumo, GDB_input, name_salida):  # Crea tabla don
 
 
 #Rutas
-ruta_adyacentes = r'' #establecer ruta donde se guardan los archivos
+#Ruta de la carpeta donde se almacenan los datos (ejemplo generico; en la herramienta las rutas se reciben como parametros)
+ruta_adyacentes = r'C:\RUTA_CARPETA_DATOS\4_ADYACENTES\\'
 ruta_datos = f'{ruta_adyacentes}1_TOOLBOX\DATOS\\'
 
 
