@@ -53,7 +53,6 @@ A feature class `<name>_SIN_ADY` in the feature dataset, with the adjacent polyg
 The geodatabases and feature classes are **not included**: they are restricted-use and/or very large. The expected inputs are described above.
 
 ### Notes
-- Developed for the Agrology Subdirectorate workflow.
 - Author: **Juan José Toro Yepes** · juantoro31296@gmail.com
 
 ---
@@ -106,5 +105,4 @@ Una clase de entidad `<nombre>_SIN_ADY` en el feature dataset, con los polígono
 Las geodatabases y clases de entidad **no se incluyen**: son de uso restringido y/o muy pesadas. Las entradas esperadas están descritas arriba.
 
 ### Notas
-- Desarrollada para el flujo de trabajo de la Subdirección de Agrología.
 - Autor: **Juan José Toro Yepes** · juantoro31296@gmail.com
